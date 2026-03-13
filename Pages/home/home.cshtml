@@ -1,0 +1,300 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<style>
+    
+    body {
+        background-color: #1a1a1a; 
+        color: #e0e0e0; 
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+    }
+
+    .container-custom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    
+    .portal-header {
+        border-bottom: 1px solid #333;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .portal-title {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin: 0;
+        color: #ffffff; 
+    }
+
+    .portal-subtitle {
+        font-size: 1rem;
+        color: #888;
+        margin-top: 0.25rem;
+    }
+
+    
+    .hero-section {
+        background-color: #222;
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        margin-bottom: 3rem;
+        text-align: center;
+        border: 1px solid #333;
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+
+        .hero-section h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #f0f0f0;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+        }
+
+    
+    .button {
+        display: inline-block;
+        padding: 12px 32px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+    }
+
+    .button-primary {
+        background-color: #3a3a3a;
+        color: white;
+        border-color: #555;
+    }
+
+        .button-primary:hover {
+            background-color: #4a4a4a;
+            border-color: #777;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+    .button-secondary {
+        background-color: transparent;
+        color: #ccc;
+        border-color: #444;
+    }
+
+        .button-secondary:hover {
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+
+    
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    
+    .course-card {
+        background-color: #242424;
+        border-radius: 20px;
+        padding: 1.5rem;
+        border: 1px solid #333;
+        transition: all 0.3s ease;
+    }
+
+        .course-card:hover {
+            border-color: #555;
+            background-color: #2a2a2a;
+            transform: scale(1.02);
+        }
+
+        
+        .course-card.featured {
+            background: linear-gradient(145deg, #262626, #202020);
+            border: 1px solid #4f4f4f;
+            box-shadow: 0 0 20px rgba(128, 128, 128, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+            .course-card.featured::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: 20px;
+                padding: 2px; 
+                background: linear-gradient(145deg, #6b6b6b, #3a3a3a); 
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none;
+            }
+
+    .card-badge {
+        display: inline-block;
+        background-color: #3a3a3a;
+        color: #ccc;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        border-radius: 40px;
+        letter-spacing: 0.5px;
+        border: 1px solid #505050;
+        margin-bottom: 1rem;
+    }
+
+    .course-card h3 {
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin: 0.5rem 0;
+        color: #fff;
+    }
+
+    .course-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #333;
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+    
+    .portal-footer {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #333;
+        color: #666;
+        font-size: 0.9rem;
+        margin-top: 3rem;
+    }
+    /* кнопка выхода */
+    .logout-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background-color: #2a2a2a;
+        color: #ccc;
+        text-decoration: none;
+        border-radius: 40px;
+        border: 1px solid #444;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+    }
+
+        .logout-btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+    .logout-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1rem;
+    }
+    .action-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background-color: #2a2a2a;
+        color: #ccc;
+        text-decoration: none;
+        border-radius: 40px;
+        border: 1px solid #444;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+    }
+
+        .action-btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+</style>
+
+<div class="container-custom">
+    
+    <div class="logout-wrapper">
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="/Zayavki/zayavki" class="action-btn">📋 мои заявки</a>
+            <a href="/user/logout" class="logout-btn">⤿ выход</a>
+        </div>
+    </div>
+    <header class="portal-header">
+        <h1 class="portal-title">Корочки.есть</h1>
+        <div class="portal-subtitle">Портал дополнительного профессионального образования</div>
+    </header>
+
+   
+    <section class="hero-section">
+        <h2>Записывайся на курсы и получай удостоверения</h2>
+        <p>
+            Актуальные программы ДПО для специалистов. Учитесь онлайн, совмещайте с работой,
+            пополняйте портфолио официальными документами.
+        </p>
+        <div>
+            <a href="#" class="button button-primary">Каталог курсов</a>
+            <a href="#" class="button button-secondary">О системе</a>
+        </div>
+    </section>
+
+    
+    <h2 style="font-weight: 300; color: #ccc; margin-bottom: 1rem;">Популярные направления</h2>
+
+    <div class="courses-grid">
+       
+        <div class="course-card">
+            <div class="card-badge">ПРОГРАММИРОВАНИЕ</div>
+            <h3>ASP.NET Core разработка</h3>
+            <p style="color: #aaa; font-size: 0.9rem;">72 ак. часа • Сертификат</p>
+            <div class="course-meta">
+                <span> Онлайн</span>
+                <span> 4.8</span>
+            </div>
+        </div>
+
+        
+        <div class="course-card featured">
+            <div class="card-badge"> ХИТ</div>
+            <h3>UI/UX дизайн интерфейсов</h3>
+            <p style="color: #aaa; font-size: 0.9rem;">120 ак. часов • Диплом</p>
+            <div class="course-meta">
+                <span> Онлайн</span>
+                <span> 4.9 (отзывов: 124)</span>
+            </div>
+        </div>
+
+        
+        <div class="course-card">
+            <div class="card-badge">МЕНЕДЖМЕНТ</div>
+            <h3>Управление проектами (PM)</h3>
+            <p style="color: #aaa; font-size: 0.9rem;">40 ак. часов • Удостоверение</p>
+            <div class="course-meta">
+                <span> Онлайн</span>
+                <span> 4.7</span>
+            </div>
+        </div>
+    </div>
+
+   
+    <footer class="portal-footer">
+        <p> 2025 Корочки.есть — Информационная система для записи на курсы ДПО</p>
+    </footer>
+</div>

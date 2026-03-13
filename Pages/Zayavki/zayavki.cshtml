@@ -1,0 +1,226 @@
+﻿@page
+@model dimaaaaaaaaaaaaaaaaaaaaa.Pages.user.zayavkiModel
+@{
+    ViewData["Title"] = "Мои заявки";
+}
+
+<style>
+    /* стили как на регистрации/логине */
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #fafafa;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .zayavki-card {
+        max-width: 900px;
+        margin: 2rem auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 24px;
+        border: 1px solid #f0f0f0;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 400;
+        color: #111;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .subtitle {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .back-link {
+        margin-bottom: 2rem;
+        display: inline-block;
+        color: #666;
+        text-decoration: none;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 2px;
+        font-size: 0.95rem;
+    }
+
+        .back-link:hover {
+            color: #222;
+            border-bottom-color: #222;
+        }
+
+    .zayavka-item {
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 24px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.2s ease;
+    }
+
+        .zayavka-item:hover {
+            border-color: #ddd;
+            background: #fafafa;
+        }
+
+    .zayavka-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .zayavka-title {
+        font-size: 1.3rem;
+        color: #111;
+        font-weight: 400;
+    }
+
+    .zayavka-status {
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        background: #f5f5f5;
+        border: 1px solid #e0e0e0;
+        color: #555;
+    }
+
+    .status-active {
+        background: #e8f5e9;
+        border-color: #c8e6c9;
+        color: #2e7d32;
+    }
+
+    .status-pending {
+        background: #fff8e1;
+        border-color: #ffecb3;
+        color: #b76e00;
+    }
+
+    .status-completed {
+        background: #e3f2fd;
+        border-color: #bbdefb;
+        color: #1565c0;
+    }
+
+    .zayavka-meta {
+        display: flex;
+        gap: 2rem;
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+        .zayavka-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+    .zayavka-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .zayavka-number {
+        color: #999;
+        font-size: 0.85rem;
+    }
+
+    .course-link {
+        color: #444;
+        text-decoration: none;
+        border-bottom: 1px solid #ddd;
+        font-size: 0.9rem;
+        padding-bottom: 2px;
+    }
+
+        .course-link:hover {
+            color: #111;
+            border-bottom-color: #111;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #999;
+        background: #fafafa;
+        border-radius: 24px;
+        border: 1px solid #f0f0f0;
+    }
+
+    /* точки как везде */
+    .dots {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin: 2rem 0 0.5rem;
+    }
+
+    .dot {
+        width: 4px;
+        height: 4px;
+        background: #ddd;
+        border-radius: 50%;
+    }
+
+        .dot:nth-child(2) {
+            background: #bbb;
+        }
+
+        .dot:nth-child(3) {
+            background: #999;
+        }
+</style>
+
+<div class="zayavki-card">
+    <a href="/home/home">← назад на главную</a>
+    <h1>мои заявки</h1>
+    <div class="subtitle">история записей на курсы</div>
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+        <a href="/NewZayavki/NewZayavki" class="new-request-btn">+ новая заявка</a>
+    </div>
+
+    @if (Model.Zayavki.Count == 0)
+    {
+        <div class="empty-state">
+            у вас пока нет заявок
+        </div>
+    }
+
+    @foreach (var z in Model.Zayavki)
+    {
+        <div class="zayavka-item">
+            <div class="zayavka-header">
+                <span class="zayavka-title">@z.CourseName</span>
+                <span class="zayavka-status @z.StatusClass">@z.StatusText</span>
+            </div>
+
+            <div class="zayavka-meta">
+                <span>📅 дата заявки: @z.DateCreated</span>
+                <span>⏱️ @z.Duration ак. часов</span>
+                <span>🏷️ @z.Price ₽</span>
+            </div>
+
+            <div class="zayavka-footer">
+                <span class="zayavka-number">№ @z.Number</span>
+                <a href="#" class="course-link">перейти к курсу →</a>
+            </div>
+        </div>
+    }
+
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>

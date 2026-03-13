@@ -1,0 +1,431 @@
+﻿@page
+@model dimaaaaaaaaaaaaaaaaaaaaa.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Админ-панель";
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: #fafafa;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .admin-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    /* хедер */
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+    }
+
+        .admin-header h1 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #111;
+        }
+
+            .admin-header h1 span {
+                font-size: 1rem;
+                color: #888;
+                margin-left: 0.5rem;
+                font-weight: 300;
+            }
+
+    .logout-btn {
+        background: none;
+        border: 1px solid #e0e0e0;
+        padding: 0.6rem 1.5rem;
+        border-radius: 40px;
+        color: #666;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+        .logout-btn:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+    /* сетка статистики */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 24px;
+        border: 1px solid #f0f0f0;
+    }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+    .stat-number {
+        font-size: 2.5rem;
+        color: #111;
+        font-weight: 300;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-change {
+        font-size: 0.8rem;
+        color: #4caf50;
+    }
+
+        .stat-change.negative {
+            color: #f44336;
+        }
+
+    /* навигация */
+    .admin-nav {
+        background: white;
+        border-radius: 40px;
+        border: 1px solid #f0f0f0;
+        padding: 0.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .nav-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        background: none;
+        border-radius: 40px;
+        font-size: 0.95rem;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .nav-btn.active {
+            background: #222;
+            color: white;
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+
+    /* таблица */
+    .table-container {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid #f0f0f0;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .table-header {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .table-header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #222;
+        }
+
+    .add-btn {
+        background: #222;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .add-btn:hover {
+            background: #333;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        padding: 1rem 1.5rem;
+        background: #fafafa;
+        font-weight: 400;
+        color: #666;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    td {
+        padding: 1rem 1.5rem;
+        color: #333;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        background: #f0f0f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 0.8rem;
+    }
+
+    .badge {
+        background: #f0f0f0;
+        padding: 0.3rem 0.8rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        color: #555;
+        display: inline-block;
+    }
+
+        .badge.admin {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+    .actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        background: none;
+        border: 1px solid #e0e0e0;
+        padding: 0.4rem 1rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        color: #666;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .action-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .action-btn.delete {
+            color: #f44336;
+            border-color: #ffcdd2;
+        }
+
+            .action-btn.delete:hover {
+                background: #ffebee;
+            }
+
+    /* пагинация */
+    .pagination {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .page-btn {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e0e0e0;
+        border-radius: 40px;
+        color: #666;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .page-btn.active {
+            background: #222;
+            color: white;
+            border-color: #222;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+
+    /* точки как везде */
+    .dots {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin: 3rem 0 0.5rem;
+    }
+
+    .dot {
+        width: 4px;
+        height: 4px;
+        background: #ddd;
+        border-radius: 50%;
+    }
+
+        .dot:nth-child(2) {
+            background: #bbb;
+        }
+
+        .dot:nth-child(3) {
+            background: #999;
+        }
+</style>
+
+<div class="admin-container">
+    <!-- хедер -->
+    <div class="admin-header">
+        <h1>админ-панель <span>управление курсами ДПО</span></h1>
+        <a href="/user/logout" class="logout-btn">выйти</a>
+    </div>
+
+    <!-- статистика -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>пользователи</h3>
+            <div class="stat-number">156</div>
+            <div class="stat-change">+12 за неделю</div>
+        </div>
+        <div class="stat-card">
+            <h3>курсы</h3>
+            <div class="stat-number">24</div>
+            <div class="stat-change">+3 новых</div>
+        </div>
+        <div class="stat-card">
+            <h3>заявки</h3>
+            <div class="stat-number">43</div>
+            <div class="stat-change">+8 сегодня</div>
+        </div>
+        <div class="stat-card">
+            <h3>доход</h3>
+            <div class="stat-number">1.2M ₽</div>
+            <div class="stat-change positive">+23%</div>
+        </div>
+    </div>
+
+    <!-- навигация -->
+    <div class="admin-nav">
+        <a href="#" class="nav-btn active">пользователи</a>
+        <a href="#" class="nav-btn">курсы</a>
+        <a href="#" class="nav-btn">заявки</a>
+        <a href="#" class="nav-btn">платежи</a>
+        <a href="#" class="nav-btn">настройки</a>
+    </div>
+
+    <!-- таблица пользователей -->
+    <div class="table-container">
+        <div class="table-header">
+            <h2>пользователи</h2>
+            <a href="/admin/edituser" class="add-btn">+ добавить</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>пользователь</th>
+                    <th>email</th>
+                    <th>роль</th>
+                    <th>статус</th>
+                    <th>действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="user-avatar">ИИ</div>
+                            <div>Иван Иванов</div>
+                        </div>
+                    </td>
+                    <td>ivan@mail.com</td>
+                    <td><span class="badge">студент</span></td>
+                    <td><span class="badge">активен</span></td>
+                    <td class="actions">
+                        <a href="#" class="action-btn">ред.</a>
+                        <a href="#" class="action-btn delete">удал.</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="user-avatar">АП</div>
+                            <div>Анна Петрова</div>
+                        </div>
+                    </td>
+                    <td>anna@mail.com</td>
+                    <td><span class="badge admin">админ</span></td>
+                    <td><span class="badge">активен</span></td>
+                    <td class="actions">
+                        <a href="#" class="action-btn">ред.</a>
+                        <a href="#" class="action-btn delete">удал.</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="user-avatar">СС</div>
+                            <div>Сергей Смирнов</div>
+                        </div>
+                    </td>
+                    <td>sergey@mail.com</td>
+                    <td><span class="badge">студент</span></td>
+                    <td><span class="badge">ожидание</span></td>
+                    <td class="actions">
+                        <a href="#" class="action-btn">ред.</a>
+                        <a href="#" class="action-btn delete">удал.</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- пагинация -->
+    <div class="pagination">
+        <a href="#" class="page-btn">←</a>
+        <a href="#" class="page-btn active">1</a>
+        <a href="#" class="page-btn">2</a>
+        <a href="#" class="page-btn">3</a>
+        <a href="#" class="page-btn">4</a>
+        <a href="#" class="page-btn">→</a>
+    </div>
+
+    <!-- точки -->
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>

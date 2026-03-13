@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Корочки.есть</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/dimaaaaaaaaaaaaaaaaaaaaa.styles.css" asp-append-version="true" />
+
+    <style>
+        /* дополнительные стили поверх bootstrap */
+        body {
+            background-color: #fafafa;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .navbar {
+            background-color: white !important;
+            border-bottom: 1px solid #f0f0f0 !important;
+            box-shadow: none !important;
+        }
+
+        .navbar-brand {
+            color: #222 !important;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link {
+            color: #555 !important;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem !important;
+        }
+
+            .nav-link:hover {
+                color: #000 !important;
+                background-color: #f8f8f8;
+                border-radius: 30px;
+            }
+
+        .footer {
+            background-color: white;
+            border-top: 1px solid #f0f0f0 !important;
+            color: #888 !important;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+            .footer a {
+                color: #555;
+                text-decoration: none;
+                border-bottom: 1px solid #ddd;
+                padding-bottom: 1px;
+            }
+
+                .footer a:hover {
+                    color: #000;
+                    border-bottom-color: #888;
+                }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        main {
+            background-color: transparent;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* изюминка — точки в навигации */
+        .navbar-nav {
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+            .nav-item:not(:last-child)::after {
+                content: "";
+                display: inline-block;
+                width: 3px;
+                height: 3px;
+                background-color: #ccc;
+                border-radius: 50%;
+                margin-left: 0.5rem;
+                vertical-align: middle;
+            }
+
+        /* мобильная версия */
+        @@media (max-width: 768px) {
+            .nav-item:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">корочки.есть</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                        style="border: 1px solid #eee;">
+                    <span class="navbar-toggler-icon" style="filter: brightness(0.5);"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+           
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>© 2026 Корочки.есть — портал ДПО</div>
+                
+            </div>
+            <!-- изюминка — три точки в футере -->
+            <div style="display: flex; gap: 6px; justify-content: center; margin-top: 1.5rem;">
+                <div style="width: 4px; height: 4px; background: #ddd; border-radius: 50%;"></div>
+                <div style="width: 4px; height: 4px; background: #bbb; border-radius: 50%;"></div>
+                <div style="width: 4px; height: 4px; background: #999; border-radius: 50%;"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

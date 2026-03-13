@@ -1,0 +1,216 @@
+﻿@page
+@model dimaaaaaaaaaaaaaaaaaaaaa.Pages.user.registrModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<style>
+    /* простые стили */
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #fafafa;
+    }
+
+    .register-card {
+        max-width: 460px;
+        margin: 2rem auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 24px;
+        border: 1px solid #f0f0f0;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 400;
+        color: #111;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .subtitle {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    label {
+        display: block;
+        color: #444;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 40px;
+        font-size: 1rem;
+        background: white;
+    }
+
+        input:focus {
+            outline: none;
+            border-color: #aaa;
+        }
+
+        input::placeholder {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+    button {
+        width: 100%;
+        padding: 0.9rem;
+        background: #222;
+        color: white;
+        border: none;
+        border-radius: 40px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin: 1.5rem 0 1rem;
+    }
+
+        button:hover {
+            background: #333;
+        }
+
+    .error-message {
+        color: #b94a48;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+        margin-left: 1rem;
+    }
+
+    .validation-summary {
+        background: #fef5f5;
+        border: 1px solid #f5e0e0;
+        border-radius: 40px;
+        padding: 1rem 1.2rem;
+        margin-bottom: 1.5rem;
+        color: #b94a48;
+        font-size: 0.9rem;
+        list-style: none;
+    }
+
+    .login-link {
+        text-align: center;
+        color: #777;
+        font-size: 0.9rem;
+    }
+
+        .login-link a {
+            color: #444;
+            text-decoration: none;
+            border-bottom: 1px solid #ddd;
+        }
+
+    /* точки */
+    .dots {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin: 2rem 0 0.5rem;
+    }
+
+    .dot {
+        width: 4px;
+        height: 4px;
+        background: #ddd;
+        border-radius: 50%;
+    }
+
+        .dot:nth-child(2) {
+            background: #bbb;
+        }
+
+        .dot:nth-child(3) {
+            background: #999;
+        }
+
+    .login-button {
+        display: inline-block;
+        width: 100%;
+        padding: 0.9rem;
+        background: white;
+        color: #222;
+        border: 1px solid #e0e0e0;
+        border-radius: 40px;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        margin: 0 0 1rem 0;
+        transition: all 0.2s ease;
+    }
+
+        .login-button:hover {
+            background: #fafafa;
+            border-color: #ccc;
+        }
+</style>
+
+<div class="register-card">
+    <h1>Регистрация</h1>
+    <div class="subtitle">доступ к курсам ДПО</div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation-summary">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>• @error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <form method="post">
+        <div class="form-group">
+            <label>имя и фамилия</label>
+            <input type="text" asp-for="FullName" placeholder="как в паспорте" value="@Model.FullName" />
+            <span asp-validation-for="FullName" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>email</label>
+            <input type="email" asp-for="Email" placeholder="для входа и уведомлений" value="@Model.Email" />
+            <span asp-validation-for="Email" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>телефон (необязательно)</label>
+            <input type="tel" asp-for="Phone" placeholder="+7 (___) ___-__-__" value="@Model.Phone" />
+            <span asp-validation-for="Phone" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>пароль</label>
+            <input type="password" asp-for="Password" placeholder="минимум 6 символов" />
+            <span asp-validation-for="Password" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>подтверждение</label>
+            <input type="password" asp-for="ConfirmPassword" placeholder="повторите пароль" />
+            <span asp-validation-for="ConfirmPassword" class="error-message"></span>
+        </div>
+
+        <button type="submit">зарегистрироваться</button>
+        <a href="/user/login" class="login-button">уже есть аккаунт? войти</a>
+    </form>
+
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
